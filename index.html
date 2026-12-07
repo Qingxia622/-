@@ -76,8 +76,11 @@ function update(dt) {
 
   const playerAngle = Math.atan2(player.y - center.y, player.x - center.x);
   const diff = normalizeAngle(playerAngle - monster.angle);
-  if (Math.abs(diff) > 0.001) {
-    monster.angle += Math.sign(diff) * monster.angularSpeed * dt;
+  const step = monster.angularSpeed * dt;
+  if (Math.abs(diff) <= step) {
+    monster.angle += diff;
+  } else {
+    monster.angle += Math.sign(diff) * step;
   }
 
   const mx = center.x + Math.cos(monster.angle) * radius;

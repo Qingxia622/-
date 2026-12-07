@@ -130,7 +130,7 @@ function draw() {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = state === 'won' ? '#ffe66d' : '#ff6b6b';
     ctx.font = `bold ${Math.max(32,radius*.22)}px system-ui`;
-    ctx.fillText(state === 'won' ? '你逃出来了！' : '被怪兽抓住了！', center.x, center.y-35);
+    ctx.fillText(state === 'won' ? '牛逼' : '人机', center.x, center.y-35);
     ctx.fillStyle = '#fff'; ctx.font = '18px system-ui';
     ctx.fillText('点击或轻触屏幕重新开始', center.x, center.y+25);
   }
